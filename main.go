@@ -31,6 +31,7 @@ func main() {
 	ctx := context.Background()
 
 	mysqlDSN := "root:Root123!@tcp(localhost:3306)/chacheredis?parseTime=true&charset=utf8mb4"
+	
 	database, err := db.NewDB(mysqlDSN)
 	if err != nil {
 		fmt.Printf("Error koneksi MySQL: %v\n", err)

@@ -13,10 +13,6 @@ type RefreshItem struct {
 	TTL      time.Duration
 }
 
-// RefreshAhead implements the Refresh-Ahead caching pattern.
-// If a cached item is requested and is close to expiration (e.g., remaining TTL <= 30%),
-// the cache returns the current cached value immediately, but triggers an asynchronous
-// background worker to refresh the value from the database.
 type RefreshAhead struct {
 	cache      Cache
 	db         *db.DB
@@ -34,8 +30,6 @@ func NewRefreshAhead(c Cache, d *db.DB, ttl time.Duration, threshold float64) *R
 	}
 }
 
-// GetMahasiswa retrieves a student. If the item's remaining life is low,
-// it triggers a background reload while returning the current cached copy immediately.
 func (ra *RefreshAhead) GetMahasiswa(ctx context.Context, nim string) (db.Mahasiswa, error) {
 	val, found := ra.cache.Get(ctx, nim)
 	if found {
